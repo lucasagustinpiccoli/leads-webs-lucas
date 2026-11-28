@@ -34,6 +34,13 @@ html = re.sub(r'<script src="([^"]+)"></script>', lambda m: "<script>" + leer(m.
 # imágenes: srcset se descarta, queda la grande
 html = re.sub(r'\s(?:srcset|imagesrcset)="[^"]*"', "", html)
 html = re.sub(r'src="(img/[^"]+)"', lambda m: f'src="{datauri(m.group(1))}"', html)
+# imágenes que el JS arma por nombre ("img/" + n + ".webp"): mapa nombre -> data URI
+PAT = '"img/" + n + ".webp"'
+if PAT in html:
+    import glob, json, os
+    mapa = {os.path.basename(f)[:-5]: datauri("img/" + os.path.basename(f)) for f in sorted(glob.glob(os.path.join(carpeta, "img", "*.webp"))) if not os.path.basename(f).startswith("h-")}
+    html = html.replace(PAT, '(window.__IMG[n] || "img/" + n + ".webp")')
+    html = html.replace("<script>", "<script>window.__IMG=" + json.dumps(mapa) + ";</script><script>", 1)
 with open(destino, "w", encoding="utf-8") as f:
     f.write(html)
 print(destino, len(html) // 1024, "KB")
