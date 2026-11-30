@@ -88,7 +88,7 @@
     "Halo Studio | Diseño web y medición para negocios locales": "Halo Studio | Web design and measurement for local businesses",
     "Halo Studio diseña tu página web, mide cada interacción y te muestra con datos cuántas visitas se transforman en clientes. Para negocios y profesionales de Buenos Aires. Antes de contratar, te mostramos una demo sin costo.": "Halo Studio designs your website, measures every interaction and shows you with data how many visits turn into customers. For businesses and professionals in Buenos Aires. Before you hire us, we show you a free demo.",
     "Diseñamos los sistemas que hacen crecer tu negocio": "We design the systems that grow your business",
-    "Tu página, la medición de cada interacción y el paso de visitas a clientes.": "Your website, the measurement of every interaction and the step from visits to customers.",
+    "Medimos cada interacción y transformamos visitas en clientes.": "We measure every interaction and turn visits into customers.",
     "Halo Vista": "Halo Vista",
     "Tu negocio ya hace bien su trabajo. Lo nuestro es que más gente lo elija, que sepas qué la trae y que a vos te cueste menos atenderla.": "Your business already does great work. Ours is getting more people to choose it, helping you know what brings them in, and making it easier for you to serve them.",
     "Qué hacemos": "What we do",
