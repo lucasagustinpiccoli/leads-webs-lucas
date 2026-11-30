@@ -37,6 +37,12 @@ if not a.sin_demos:
             shutil.copytree(src, destino, ignore=shutil.ignore_patterns("datos.json"))
             n += 1
 
+# Demo del flujo de turnos por WhatsApp (marca ficticia, Oliva Atelier): vive en /turnos-whatsapp/ y no se indexa
+_tw = os.path.join(ROOT, "sitio", "turnos-whatsapp")
+if os.path.isdir(_tw):
+    shutil.copytree(_tw, os.path.join(OUT, "turnos-whatsapp"))
+    n += 1
+
 # Demo premium hecha a mano (AS Eventos): vive en /as-eventos/ y no se indexa
 _ae = os.path.join(ROOT, "output", "as-eventos", "sitio")
 if not a.sin_demos and os.path.isdir(_ae):
