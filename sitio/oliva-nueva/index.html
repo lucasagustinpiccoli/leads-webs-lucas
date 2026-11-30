@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oliva Atelier | Manicuría y pedicuría de autor</title>
+<meta name="description" content="Atelier de uñas en Palermo. Manicuría y pedicuría de autor, con reserva online.">
+<style>
+html, body { background: #eef0e9; }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("fonts/newsreader.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("fonts/newsreader-italic.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/hanken.woff2") format("woff2"); }
+:root {
+  --paper: #eef0e9; --card: #f7f8f3; --ink: #17201a; --muted: #4b574e; --line: #d5dacd;
+  --olive: #34493a; --olive-deep: #1f2f25; --sage: #cfd9c4; --accent: #34493a;
+  --serif: "Newsreader", "Times New Roman", serif; --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1); --pad: clamp(18px, 4vw, 60px); --gap: clamp(56px, 7vw, 104px); --r: 24px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; line-height: 1.55; padding-bottom: 56px; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
+em { font-style: italic; }
+.wrap { width: min(1240px, 100% - 2 * var(--pad)); margin-inline: auto; }
+.sec { padding-block: var(--gap); }
+
+/* Botones: relleno que entra desde el lado del cursor */
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 500; font-size: 15.5px; white-space: nowrap; transition: color .35s var(--ease), transform .35s var(--ease); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill, var(--olive-deep)); transform: translate(var(--fx, -101%), var(--fy, 0)); transition: transform .5s var(--ease); }
+.btn:hover::before, .btn:focus-visible::before { transform: none; }
+.btn:active { transform: scale(.97); }
+.btn-p { background: var(--olive); color: #f4f6ef; --fill: var(--olive-deep); }
+.btn-g { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); --fill: var(--ink); }
+.btn-g:hover { color: #f4f6ef; }
+.btn-l { background: #f4f6ef; color: var(--olive-deep); --fill: var(--sage); }
+.fl { transition: transform .35s var(--ease); display: inline-block; }
+.btn:hover .fl { transform: translateX(4px); }
+
+/* Navegación */
+.nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding: 0 var(--pad); pointer-events: none; }
+.nav-in { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(1180px, 100%); height: 64px; padding: 0 10px 0 18px; border-radius: 999px; border: 1px solid transparent; transition: background .5s var(--ease), border-color .5s, box-shadow .5s, backdrop-filter .5s; }
+.nav.sol .nav-in { background: rgba(247, 248, 243, .82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-color: rgba(23, 32, 26, .08); box-shadow: 0 14px 36px -22px rgba(31, 47, 37, .5), inset 0 1px 0 rgba(255, 255, 255, .6); }
+@media (prefers-reduced-transparency: reduce) { .nav.sol .nav-in { background: #f7f8f3; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.logo { display: flex; align-items: center; gap: 11px; }
+.sello { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; font-family: var(--serif); font-size: 20px; color: var(--olive-deep); }
+.logo b { font-family: var(--serif); font-weight: 500; letter-spacing: .22em; font-size: 13.5px; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) { .logo b { letter-spacing: .12em; font-size: 12px; } .logo { gap: 8px; } .nav-in { padding-left: 12px; } .links .btn { padding: 0 18px; } }
+.links { display: flex; align-items: center; gap: 6px; }
+.links a:not(.btn) { position: relative; padding: 8px 14px; font-size: 15px; color: var(--muted); transition: color .3s; }
+.links a:not(.btn)::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.links a:not(.btn):hover { color: var(--ink); }
+.links a:not(.btn):hover::after { transform: scaleX(1); }
+.links .btn { height: 44px; padding: 0 22px; font-size: 14.5px; }
+
+/* Hero asimétrico */
+.hero { min-height: 100svh; display: grid; align-items: center; padding: 110px 0 40px; }
+.hero-g { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.eb { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+.eb::before { content: ""; width: 36px; height: 1px; background: var(--ink); }
+h1 { font-size: clamp(2.2rem, 5.4vw, 5rem); line-height: 1.05; }
+.ln { display: block; white-space: nowrap; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.ln > span { display: block; transform: translateY(105%); animation: sube 1.1s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 110ms + 250ms); }
+h1 em { color: var(--olive); }
+@keyframes sube { to { transform: none; } }
+.sub { margin-top: 24px; max-width: 30em; font-size: clamp(1.02rem, 1.35vw, 1.2rem); color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.fade { opacity: 0; transform: translateY(16px); animation: ap .9s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 1ms + 650ms); }
+@keyframes ap { to { opacity: 1; transform: none; } }
+.arco { position: relative; justify-self: end; width: min(100%, 470px); aspect-ratio: 4 / 5.15; }
+.arco::before { content: ""; position: absolute; inset: 14px -16px -16px 16px; border-radius: 999px 999px var(--r) var(--r); border: 1px solid #aeb8a4; }
+.arco .ph { position: absolute; inset: 0; border-radius: 999px 999px var(--r) var(--r); overflow: hidden; clip-path: inset(100% 0 0 0); animation: abre 1.5s .2s var(--ease) forwards; background: var(--sage); }
+@keyframes abre { to { clip-path: inset(0); } }
+.arco img { width: 100%; height: 112%; object-fit: cover; object-position: 50% 30%; transform: scale(1.12); animation: asienta 1.8s .2s var(--ease) forwards; will-change: transform; }
+@keyframes asienta { to { transform: scale(1); } }
+@supports (animation-timeline: scroll()) { .arco img { animation: asienta 1.8s .2s var(--ease) forwards, par linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 90vh; } @keyframes par { from { translate: 0 0; } to { translate: 0 8%; } } }
+.chip { position: absolute; left: -26px; bottom: 11%; padding: 14px 20px; border-radius: 18px; background: var(--card); box-shadow: 0 22px 40px -24px rgba(31, 47, 37, .55); font-size: 14.5px; line-height: 1.3; opacity: 0; transform: translateY(14px); animation: ap .9s 1.3s var(--ease) forwards; }
+.chip b { display: block; font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
+.chip span { color: var(--muted); font-size: 13.5px; }
+
+/* Cinta de servicios (la única de la página) */
+.cinta { overflow: hidden; border-block: 1px solid var(--line); padding-block: 18px; background: var(--card); }
+.cinta-t { display: flex; width: max-content; animation: corre 38s linear infinite; }
+.cinta:hover .cinta-t { animation-play-state: paused; }
+.cinta span { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.5rem); padding-inline: clamp(22px, 3vw, 44px); white-space: nowrap; letter-spacing: -.01em; }
+.cinta span:nth-child(even) { font-style: italic; color: var(--olive); }
+@keyframes corre { to { transform: translateX(-50%); } }
+
+/* Servicios: paneles que se abren */
+.sv-h { max-width: 640px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sv-h h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.08; }
+.sv-h p { margin-top: 12px; color: var(--muted); max-width: 34em; }
+.paneles { display: grid; grid-template-columns: var(--c1, 2.3fr) var(--c2, 1fr) var(--c3, 1fr); gap: 14px; height: clamp(440px, 56vw, 580px); transition: grid-template-columns .8s var(--ease); }
+.pn { position: relative; overflow: hidden; border-radius: var(--r); text-align: left; color: #f4f6ef; isolation: isolate; min-width: 0; }
+.pn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+.pn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(23, 32, 26, 0) 35%, rgba(23, 32, 26, .78) 100%); }
+.pn[aria-expanded="true"] img, .pn:hover img { transform: scale(1.05); }
+.pn-in { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; display: grid; gap: 14px; }
+.pn h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; }
+.pn .nota { font-size: 14px; opacity: .88; }
+.lista { display: grid; gap: 12px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .8s var(--ease), opacity .5s .1s; }
+.pn[aria-expanded="true"] .lista { max-height: 260px; opacity: 1; }
+.fila { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: baseline; }
+.fila b { font-weight: 500; font-size: 16px; }
+.fila i { font-style: normal; font-variant-numeric: tabular-nums; font-weight: 600; }
+.fila small { grid-column: 1 / -1; opacity: .8; font-size: 13px; }
+.pn:not([aria-expanded="true"]) .nota { display: none; }
+
+/* Proceso: texto fijo a la izquierda, pasos que se encienden a la derecha */
+.pr { background: var(--card); border-block: 1px solid var(--line); }
+.pr-g { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 100px); align-items: start; }
+.pr-fijo { position: sticky; top: 110px; }
+.pr-fijo h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.08; }
+.pr-fijo p { margin: 14px 0 28px; color: var(--muted); max-width: 26em; }
+.pasos { position: relative; display: grid; gap: clamp(26px, 4vw, 56px); padding-left: 38px; --p: 0; }
+.pasos::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--line); border-radius: 2px; }
+.pasos::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--olive); border-radius: 2px; transform-origin: top; transform: scaleY(var(--p)); transition: transform .9s var(--ease); }
+.st { opacity: .38; transform: translateX(10px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.st.on { opacity: 1; transform: none; }
+.st h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; }
+.st p { margin-top: 8px; color: var(--muted); max-width: 30em; }
+
+/* Banda de reserva */
+.reserva { background: var(--olive-deep); color: #f1f4ea; border-radius: 32px; padding: clamp(36px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 40px; align-items: end; position: relative; overflow: hidden; isolation: isolate; }
+.reserva::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(207, 217, 196, .22), transparent); z-index: -1; transition: transform 1.2s var(--ease); transform: translate(var(--mx, 0), var(--my, 0)); }
+.reserva h2 { font-size: clamp(2.2rem, 5.4vw, 4.6rem); line-height: 1.04; }
+.reserva h2 em { color: var(--sage); }
+.reserva p { margin-top: 16px; color: #c4cfbd; max-width: 28em; }
+
+/* Visita */
+.vis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: stretch; }
+.vis-a h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.08; }
+.dir { margin-top: 22px; font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.25; }
+.dir small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 15px; color: var(--muted); }
+.vis-l { display: flex; gap: 22px; margin-top: 26px; flex-wrap: wrap; }
+.vis-l a { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .5s var(--ease); font-weight: 500; }
+.vis-l a:hover { background-size: 0 1px; background-position: 100% 100%; }
+.vis-b { border-radius: var(--r); background: var(--sage); min-height: 280px; overflow: hidden; position: relative; }
+.vis-b img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+
+/* Pie y barra de demo */
+.pie { padding-block: 34px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: var(--gap); }
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 13px 16px; background: #14170f; color: #efeadb; font-size: 13.5px; }
+.barra a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+/* Entradas al hacer scroll */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 96px; min-height: auto; }
+  .hero-g { grid-template-columns: 1fr; }
+  .arco { justify-self: center; width: min(86%, 360px); }
+  .chip { left: -8px; }
+  .links a:not(.btn) { display: none; }
+  .paneles { grid-template-columns: 1fr; grid-template-rows: var(--r1, 2.2fr) var(--r2, 1fr) var(--r3, 1fr); height: 620px; }
+  .pn-in { padding: 18px; gap: 8px; }
+  .pr-g { grid-template-columns: 1fr; }
+  .pr-fijo { position: static; }
+  .reserva { grid-template-columns: 1fr; border-radius: 26px; }
+  .vis { grid-template-columns: 1fr; }
+  .vis-b { min-height: 240px; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .ln > span, .fade, .chip, .rv { opacity: 1 !important; transform: none !important; }
+  .arco .ph { clip-path: none !important; } .cinta-t { animation: none; flex-wrap: wrap; width: auto; } .st { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div id="s0" style="position:absolute;top:70px;left:0;width:1px;height:1px" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#inicio" aria-label="Oliva Atelier, inicio"><span class="sello" aria-hidden="true">O</span><b>Oliva Atelier</b></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#como">Cómo reservar</a>
+      <a href="#visita">Visita</a>
+      <a class="btn btn-p mag" href="../turnos-whatsapp/">Reservar turno</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-g">
+      <div>
+        <p class="eb fade" style="--d:0">Atelier de uñas en Palermo</p>
+        <h1 aria-label="El arte de cuidar cada detalle.">
+          <span class="ln" aria-hidden="true"><span style="--i:0">El arte de cuidar</span></span>
+          <span class="ln" aria-hidden="true"><span style="--i:1">cada <em>detalle</em>.</span></span>
+        </h1>
+        <p class="sub fade" style="--d:100">Manicuría y pedicuría de autor, con técnica precisa y un ritmo pensado para que te relajes desde que llegás.</p>
+        <div class="cta fade" style="--d:200">
+          <a class="btn btn-p mag" href="../turnos-whatsapp/">Reservar turno <span class="fl" aria-hidden="true">→</span></a>
+          <a class="btn btn-g" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="arco">
+        <div class="ph"><img src="img/tecnica.webp" alt="Manicura aplicando esmalte oscuro sobre uñas" width="960" height="1201" fetchpriority="high"></div>
+        <div class="chip"><b>Reservá online</b><span>a cualquier hora</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-t" id="cinta">
+      <span>Manicuría</span><span>Pedicuría</span><span>Esmaltado semipermanente</span><span>Uñas esculpidas en gel</span><span>Spa de pies</span><span>Ritual Oliva</span>
+    </div>
+  </div>
+
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sv-h rv">
+        <h2>Elegí tu <em>ritual</em></h2>
+        <p>Tocá una categoría para ver los servicios. Los precios son de ejemplo.</p>
+      </div>
+      <div class="paneles rv" id="paneles" style="--d:1">
+        <button class="pn" type="button" aria-expanded="true" data-i="0">
+          <img src="img/manos-madera.webp" alt="" loading="lazy" width="780" height="1040">
+          <div class="pn-in">
+            <h3>Manicuría</h3>
+            <div class="lista">
+              <div class="fila"><b>Manicuría clásica</b><i>$ 18.000</i><small>1 h</small></div>
+              <div class="fila"><b>Esmaltado semipermanente</b><i>$ 22.000</i><small>1 h</small></div>
+              <div class="fila"><b>Uñas esculpidas en gel</b><i>$ 42.000</i><small>2 h 30 min</small></div>
+            </div>
+          </div>
+        </button>
+        <button class="pn" type="button" aria-expanded="false" data-i="1">
+          <img src="img/pies-alfombra.webp" alt="" loading="lazy" width="780" height="1041">
+          <div class="pn-in">
+            <h3>Pedicuría</h3>
+            <div class="lista">
+              <div class="fila"><b>Pedicuría clásica</b><i>$ 20.000</i><small>1 h</small></div>
+              <div class="fila"><b>Pedicuría con semipermanente</b><i>$ 27.000</i><small>1 h 30 min</small></div>
+              <div class="fila"><b>Spa de pies</b><i>$ 32.000</i><small>1 h 30 min</small></div>
+            </div>
+          </div>
+        </button>
+        <button class="pn" type="button" aria-expanded="false" data-i="2">
+          <img src="img/pedicura-alfombra.webp" alt="" loading="lazy" width="780" height="1041">
+          <div class="pn-in">
+            <h3>Combos</h3>
+            <div class="lista">
+              <div class="fila"><b>Manicuría + pedicuría semipermanente</b><i>$ 44.000</i><small>2 h 30 min</small></div>
+              <div class="fila"><b>Ritual Oliva</b><i>$ 62.000</i><small>3 h</small></div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pr" id="como">
+    <div class="wrap pr-g">
+      <div class="pr-fijo rv">
+        <h2>Reservar es <em>simple</em></h2>
+        <p>En un minuto y desde el celular. Sin esperar que te respondan un mensaje.</p>
+        <a class="btn btn-p mag" href="../turnos-whatsapp/">Reservar turno <span class="fl" aria-hidden="true">→</span></a>
+      </div>
+      <div class="pasos" id="pasos">
+        <div class="st"><h3>Elegís el servicio</h3><p>Mirás la carta y sumás lo que quieras, con precio y duración a la vista.</p></div>
+        <div class="st"><h3>Elegís el horario</h3><p>Solo ves los lugares libres, así no hay idas y vueltas.</p></div>
+        <div class="st"><h3>Llegás y te relajás</h3><p>Te esperamos con todo listo. El día anterior te mandamos un recordatorio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom: 0">
+    <div class="wrap">
+      <div class="reserva rv" id="reserva">
+        <div>
+          <h2>Tu turno, en <em>un minuto</em></h2>
+          <p>Elegí el servicio y el horario que mejor te queden. Te confirmamos por WhatsApp.</p>
+        </div>
+        <a class="btn btn-l mag" href="../turnos-whatsapp/">Reservar turno <span class="fl" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visita">
+    <div class="wrap vis">
+      <div class="vis-a rv">
+        <h2>Pasá a <em>vernos</em></h2>
+        <p class="dir">Calle Olivos 1234<small>Palermo, Buenos Aires</small></p>
+        <div class="vis-l">
+          <a href="https://www.google.com/maps/search/?api=1&query=Calle%20Olivos%201234%2C%20Palermo%2C%20Buenos%20Aires" target="_blank" rel="noopener">Cómo llegar</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="vis-b rv" style="--d:1"><img src="img/manos-madera.webp" alt="" loading="lazy" width="780" height="1040"></div>
+    </div>
+    <div class="wrap pie"><span>Oliva Atelier. Marca ficticia, creada para esta demo.</span><span>Hecho por Halo Studio</span></div>
+  </section>
+</main>
+
+<div class="barra"><span>Demo preparada por Halo Studio.</span><a href="https://wa.me/5491178297719?text=Hola%2C%20vi%20la%20demo%20de%20Oliva%20Atelier%20y%20quiero%20una%20para%20mi%20negocio" target="_blank" rel="noopener">Pedí la tuya</a></div>
+
+<script>
+(function () {
+  "use strict";
+  var reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Cinta: se duplica el contenido para que el bucle no tenga saltos
+  var cinta = document.getElementById("cinta");
+  if (cinta && !reducido) cinta.innerHTML += cinta.innerHTML;
+
+  // La barra de navegación toma fondo cuando se baja del inicio (sin escuchar el scroll: un centinela)
+  var nav = document.getElementById("nav");
+  new IntersectionObserver(function (e) { nav.classList.toggle("sol", !e[0].isIntersecting); }).observe(document.getElementById("s0"));
+
+  // Entradas al aparecer en pantalla
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+  $$(".rv").forEach(function (el) { io.observe(el); });
+
+  // Paneles de servicios: el activo se abre y los otros se angostan
+  var pan = document.getElementById("paneles"), pns = $$(".pn", pan);
+  function abrir(i) {
+    pns.forEach(function (p, k) { p.setAttribute("aria-expanded", k === i ? "true" : "false"); });
+    [1, 2, 3].forEach(function (n, k) {
+      pan.style.setProperty("--c" + n, k === i ? "2.3fr" : "1fr");
+      pan.style.setProperty("--r" + n, k === i ? "2.2fr" : "1fr");
+    });
+  }
+  pns.forEach(function (p, i) {
+    p.addEventListener("click", function () { abrir(i); });
+    p.addEventListener("focus", function () { abrir(i); });
+    if (matchMedia("(hover: hover)").matches) p.addEventListener("pointerenter", function () { abrir(i); });
+  });
+  abrir(0);
+
+  // Pasos: el que cruza el centro de la pantalla se enciende y la línea avanza
+  var pasos = document.getElementById("pasos"), sts = $$(".st", pasos);
+  var ip = new IntersectionObserver(function () {
+    var ult = -1;
+    sts.forEach(function (s, i) { var r = s.getBoundingClientRect(); if (r.top < innerHeight * .62) ult = i; });
+    sts.forEach(function (s, i) { s.classList.toggle("on", i <= ult); });
+    pasos.style.setProperty("--p", (ult + 1) / sts.length);
+  }, { rootMargin: "0px 0px -38% 0px", threshold: [0, 1] });
+  sts.forEach(function (s) { ip.observe(s); });
+  if (reducido) { sts.forEach(function (s) { s.classList.add("on"); }); pasos.style.setProperty("--p", 1); }
+
+  // Botones: el relleno entra desde el lado por el que llega el cursor
+  $$(".btn").forEach(function (b) {
+    b.addEventListener("pointerenter", function (e) {
+      var r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      var dx = x / r.width - .5, dy = y / r.height - .5;
+      if (Math.abs(dx) > Math.abs(dy) * (r.width / r.height) * .5) { b.style.setProperty("--fx", dx < 0 ? "-101%" : "101%"); b.style.setProperty("--fy", "0"); }
+      else { b.style.setProperty("--fx", "0"); b.style.setProperty("--fy", dy < 0 ? "-101%" : "101%"); }
+    });
+  });
+
+  // Botones magnéticos: se acercan un poco al cursor (solo con mouse)
+  if (!reducido && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".mag").forEach(function (m) {
+      var raf = 0;
+      m.addEventListener("pointermove", function (e) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          var r = m.getBoundingClientRect();
+          m.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .28).toFixed(1) + "px)";
+        });
+      });
+      m.addEventListener("pointerleave", function () { cancelAnimationFrame(raf); m.style.transform = ""; });
+    });
+    // El brillo de la banda de reserva sigue al cursor
+    var rs = document.getElementById("reserva");
+    rs.addEventListener("pointermove", function (e) {
+      var r = rs.getBoundingClientRect();
+      rs.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5) * 80 + "px");
+      rs.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5) * 60 + "px");
+    });
+  }
+})();
+</script>
+</body>
+</html>

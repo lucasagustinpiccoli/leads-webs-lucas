@@ -38,10 +38,11 @@ if not a.sin_demos:
             n += 1
 
 # Demo del flujo de turnos por WhatsApp (marca ficticia, Oliva Atelier): vive en /turnos-whatsapp/ y no se indexa
-_tw = os.path.join(ROOT, "sitio", "turnos-whatsapp")
-if os.path.isdir(_tw):
-    shutil.copytree(_tw, os.path.join(OUT, "turnos-whatsapp"))
-    n += 1
+for _nombre in ("turnos-whatsapp", "oliva-nueva"):   # demos con marca ficticia (Oliva Atelier): /turnos-whatsapp/ y /oliva-nueva/
+    _tw = os.path.join(ROOT, "sitio", _nombre)
+    if os.path.isdir(_tw):
+        shutil.copytree(_tw, os.path.join(OUT, _nombre))
+        n += 1
 
 # Demo premium hecha a mano (AS Eventos): vive en /as-eventos/ y no se indexa
 _ae = os.path.join(ROOT, "output", "as-eventos", "sitio")
